@@ -1,8 +1,7 @@
 /*
  * Projet : EcoAchats
  * Fichier : AlertesActivity.java
- * Description : Gestion de l'écran des alertes de péremption
- * des produits alimentaires.
+ * Description : Gestion des alertes de péremption.
  *
  * Responsables :
  * - OUELDHOUIS Yassine
@@ -11,25 +10,380 @@
  */
 package com.example.ecoachats;
 
+import android.app.AlertDialog;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class AlertesActivity extends AppCompatActivity {
+
+    TextView txtResumeAlertes;
+    Spinner spinnerAlertes;
+    ListView listAlertes;
+    Button btnActualiserAlertes, btnRetourAlertes;
+
+    ArrayList<ProduitAlerte> tousProduits;
+    ArrayList<ProduitAlerte> produitsAffiches;
+    ArrayAdapter<ProduitAlerte> adapter;
+
+    // Classe représentant un produit avec sa date
+    static class ProduitAlerte {
+        String nom;
+        String quantite;
+        long expiration;
+
+        ProduitAlerte(String nom, String quantite,
+                      long expiration) {
+            this.nom = nom;
+            this.quantite = quantite;
+            this.expiration = expiration;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_alertes);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        // Récupérer les composants XML
+        txtResumeAlertes =
+                findViewById(R.id.txtResumeAlertes);
+
+        spinnerAlertes =
+                findViewById(R.id.spinnerAlertes);
+
+        listAlertes =
+                findViewById(R.id.listAlertes);
+
+        btnActualiserAlertes =
+                findViewById(R.id.btnActualiserAlertes);
+
+        btnRetourAlertes =
+                findViewById(R.id.btnRetourAlertes);
+
+        // Données fictives de démonstration
+        tousProduits = new ArrayList<>();
+        produitsAffiches = new ArrayList<>();
+
+        ajouterExemple("Yaourt", "6 unités", -2);
+        ajouterExemple("Lait", "2 L", 2);
+        ajouterExemple("Fromage", "1 paquet", 3);
+        ajouterExemple("Riz", "1 kg", 120);
+        ajouterExemple("Pâtes", "2 paquets", 90);
+
+        // Spinner : filtres disponibles
+        String[] filtres = {
+                "Tous les produits",
+                "Produits périmés",
+                "Bientôt périmés",
+                "Produits disponibles"
+        };
+
+        ArrayAdapter<String> spinnerAdapter =
+                new ArrayAdapter<>(
+                        this,
+                        android.R.layout.simple_spinner_item,
+                        filtres
+                );
+
+        spinnerAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spinnerAlertes.setAdapter(spinnerAdapter);
+
+        // Adaptateur personnalisé pour la liste
+        adapter = new ArrayAdapter<ProduitAlerte>(
+                this,
+                android.R.layout.simple_list_item_1,
+                produitsAffiches
+        ) {
+            @Override
+            public View getView(int position,
+                                View convertView,
+                                ViewGroup parent) {
+
+                ProduitAlerte produit = getItem(position);
+                long jours = joursRestants(
+                        produit.expiration
+                );
+
+                // Choisir la couleur du statut
+                int couleur;
+                String statut;
+
+                if (jours < 0) {
+                    couleur = Color.rgb(198, 40, 40);
+                    statut = "PÉRIMÉ";
+
+                } else if (jours <= 3) {
+                    couleur = Color.rgb(230, 110, 0);
+                    statut = "BIENTÔT PÉRIMÉ";
+
+                } else {
+                    couleur = Color.rgb(46, 125, 50);
+                    statut = "DISPONIBLE";
+                }
+
+                // Carte du produit
+                LinearLayout carte =
+                        new LinearLayout(AlertesActivity.this);
+
+                carte.setOrientation(LinearLayout.VERTICAL);
+                carte.setPadding(20, 16, 20, 16);
+
+                GradientDrawable fond =
+                        new GradientDrawable();
+
+                fond.setColor(Color.WHITE);
+                fond.setCornerRadius(18);
+                fond.setStroke(3, couleur);
+
+                carte.setBackground(fond);
+                carte.setElevation(3);
+
+                // Nom
+                TextView txtNom =
+                        new TextView(AlertesActivity.this);
+
+                txtNom.setText(produit.nom);
+                txtNom.setTextSize(18);
+                txtNom.setTypeface(null, Typeface.BOLD);
+                txtNom.setTextColor(Color.DKGRAY);
+
+                // Quantité
+                TextView txtQuantite =
+                        new TextView(AlertesActivity.this);
+
+                txtQuantite.setText(
+                        "Quantité : " + produit.quantite
+                );
+                txtQuantite.setTextSize(14);
+                txtQuantite.setTextColor(Color.DKGRAY);
+
+                // Date
+                TextView txtDate =
+                        new TextView(AlertesActivity.this);
+
+                txtDate.setText(
+                        "Expiration : " +
+                                formaterDate(produit.expiration)
+                );
+                txtDate.setTextSize(14);
+                txtDate.setTextColor(Color.DKGRAY);
+
+                // Statut coloré
+                TextView txtStatut =
+                        new TextView(AlertesActivity.this);
+
+                txtStatut.setText(statut);
+                txtStatut.setTextColor(couleur);
+                txtStatut.setTypeface(null, Typeface.BOLD);
+                txtStatut.setTextSize(13);
+
+                carte.addView(txtNom);
+                carte.addView(txtQuantite);
+                carte.addView(txtDate);
+                carte.addView(txtStatut);
+
+                return carte;
+            }
+        };
+
+        listAlertes.setAdapter(adapter);
+
+        // Filtrer selon le Spinner
+        spinnerAlertes.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id) {
+
+                        filtrerProduits(position);
+                    }
+
+                    @Override
+                    public void onNothingSelected(
+                            AdapterView<?> parent) {
+                    }
+                }
+        );
+
+        // Afficher les détails avec AlertDialog
+        listAlertes.setOnItemClickListener(
+                (parent, view, position, id) -> {
+
+                    ProduitAlerte produit =
+                            produitsAffiches.get(position);
+
+                    long jours =
+                            joursRestants(produit.expiration);
+
+                    String message;
+
+                    if (jours < 0) {
+                        message = "Ce produit est périmé depuis "
+                                + Math.abs(jours) + " jour(s).";
+
+                    } else if (jours == 0) {
+                        message = "Ce produit expire aujourd'hui.";
+
+                    } else {
+                        message = "Il reste " + jours
+                                + " jour(s) avant expiration.";
+                    }
+
+                    new AlertDialog.Builder(
+                            AlertesActivity.this
+                    )
+                            .setTitle(produit.nom)
+                            .setMessage(
+                                    "Quantité : " + produit.quantite
+                                            + "\nExpiration : "
+                                            + formaterDate(
+                                            produit.expiration
+                                    )
+                                            + "\n\n" + message
+                            )
+                            .setPositiveButton("OK", null)
+                            .show();
+                }
+        );
+
+        // Actualiser les alertes
+        btnActualiserAlertes.setOnClickListener(v -> {
+
+            filtrerProduits(
+                    spinnerAlertes.getSelectedItemPosition()
+            );
+
+            Toast.makeText(
+                    this,
+                    "Alertes actualisées",
+                    Toast.LENGTH_SHORT
+            ).show();
         });
+
+        // Retour à l'accueil
+        btnRetourAlertes.setOnClickListener(
+                v -> finish()
+        );
+    }
+
+    // Filtrer les produits selon leur statut
+    private void filtrerProduits(int filtre) {
+
+        produitsAffiches.clear();
+
+        int nbPerimes = 0;
+        int nbProches = 0;
+
+        for (ProduitAlerte produit : tousProduits) {
+
+            long jours = joursRestants(produit.expiration);
+
+            if (jours < 0) {
+                nbPerimes++;
+            } else if (jours <= 3) {
+                nbProches++;
+            }
+
+            boolean afficher =
+                    filtre == 0
+                            || (filtre == 1 && jours < 0)
+                            || (filtre == 2 && jours >= 0
+                            && jours <= 3)
+                            || (filtre == 3 && jours > 3);
+
+            if (afficher) {
+                produitsAffiches.add(produit);
+            }
+        }
+
+        adapter.notifyDataSetChanged();
+
+        txtResumeAlertes.setText(
+                nbPerimes + " périmé(s)  |  "
+                        + nbProches + " bientôt périmé(s)"
+        );
+    }
+
+    // Ajouter un exemple avec une date relative
+    private void ajouterExemple(
+            String nom, String quantite, int jours) {
+
+        Calendar cal = Calendar.getInstance();
+
+        cal.add(Calendar.DAY_OF_YEAR, jours);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+
+        tousProduits.add(
+                new ProduitAlerte(
+                        nom,
+                        quantite,
+                        cal.getTimeInMillis()
+                )
+        );
+    }
+
+    // Calculer le nombre de jours restants
+    private long joursRestants(long expiration) {
+
+        Calendar aujourdHui = Calendar.getInstance();
+        aujourdHui.set(Calendar.HOUR_OF_DAY, 0);
+        aujourdHui.set(Calendar.MINUTE, 0);
+        aujourdHui.set(Calendar.SECOND, 0);
+        aujourdHui.set(Calendar.MILLISECOND, 0);
+
+        Calendar dateFin = Calendar.getInstance();
+        dateFin.setTimeInMillis(expiration);
+        dateFin.set(Calendar.HOUR_OF_DAY, 0);
+        dateFin.set(Calendar.MINUTE, 0);
+        dateFin.set(Calendar.SECOND, 0);
+        dateFin.set(Calendar.MILLISECOND, 0);
+
+        long difference =
+                dateFin.getTimeInMillis()
+                        - aujourdHui.getTimeInMillis();
+
+        return Math.round(difference / 86400000.0);
+    }
+
+    // Formater une date
+    private String formaterDate(long date) {
+
+        SimpleDateFormat format =
+                new SimpleDateFormat(
+                        "dd/MM/yyyy",
+                        Locale.FRANCE
+                );
+
+        return format.format(new Date(date));
     }
 }

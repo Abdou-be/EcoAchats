@@ -1,8 +1,7 @@
 /*
  * Projet : EcoAchats
  * Fichier : StockActivity.java
- * Description : Gestion de l'écran des produits en stock,
- * de leurs quantités et de leurs dates de péremption.
+ * Description : Gestion interactive du stock.
  *
  * Responsables :
  * - OUELDHOUIS Yassine
@@ -11,25 +10,421 @@
  */
 package com.example.ecoachats;
 
+import android.app.AlertDialog;
+import android.app.DatePickerDialog;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 public class StockActivity extends AppCompatActivity {
+
+    EditText editNomStock, editQuantiteStock;
+    Button btnDateStock, btnAjouterStock, btnRetourStock;
+    TextView txtNombreProduits;
+    ListView listStock;
+
+    ArrayList<ProduitStock> produitsStock;
+    ArrayAdapter<ProduitStock> adapter;
+
+    // Date choisie par l'utilisateur
+    Calendar dateSelectionnee = null;
+
+    // Classe représentant un produit
+    static class ProduitStock {
+
+        String nom;
+        String quantite;
+        long dateExpiration;
+
+        ProduitStock(String nom, String quantite,
+                     long dateExpiration) {
+            this.nom = nom;
+            this.quantite = quantite;
+            this.dateExpiration = dateExpiration;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_stock);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        // Récupérer les composants XML
+        editNomStock = findViewById(R.id.editNomStock);
+        editQuantiteStock =
+                findViewById(R.id.editQuantiteStock);
+
+        btnDateStock = findViewById(R.id.btnDateStock);
+        btnAjouterStock = findViewById(R.id.btnAjouterStock);
+        btnRetourStock = findViewById(R.id.btnRetourStock);
+
+        txtNombreProduits =
+                findViewById(R.id.txtNombreProduits);
+        listStock = findViewById(R.id.listStock);
+
+        // Création de la liste
+        produitsStock = new ArrayList<>();
+
+        // Quelques données fictives de démonstration
+        ajouterExemple("Lait", "2 L", 2);
+        ajouterExemple("Yaourt", "6 unités", 5);
+        ajouterExemple("Riz", "1 kg", 120);
+
+        // Création de l'adaptateur personnalisé
+        adapter = new ArrayAdapter<ProduitStock>(
+                this, android.R.layout.simple_list_item_1,
+                produitsStock) {
+
+            @Override
+            public View getView(int position,
+                                View convertView,
+                                ViewGroup parent) {
+
+                ProduitStock produit = getItem(position);
+
+                // Carte verticale
+                LinearLayout carte =
+                        new LinearLayout(StockActivity.this);
+
+                carte.setOrientation(LinearLayout.VERTICAL);
+                carte.setPadding(18, 14, 18, 14);
+
+                // Fond blanc avec coins arrondis
+                GradientDrawable fond =
+                        new GradientDrawable();
+
+                fond.setColor(Color.WHITE);
+                fond.setCornerRadius(18);
+                fond.setStroke(2, Color.rgb(220, 230, 220));
+
+                carte.setBackground(fond);
+                carte.setElevation(3);
+
+                // Nom du produit
+                TextView txtNom =
+                        new TextView(StockActivity.this);
+
+                txtNom.setText(produit.nom);
+                txtNom.setTextSize(18);
+                txtNom.setTypeface(null, Typeface.BOLD);
+                txtNom.setTextColor(Color.rgb(46, 125, 50));
+
+                // Quantité
+                TextView txtQuantite =
+                        new TextView(StockActivity.this);
+
+                txtQuantite.setText(
+                        "Quantité : " + produit.quantite
+                );
+                txtQuantite.setTextSize(14);
+                txtQuantite.setTextColor(Color.DKGRAY);
+
+                // Date de péremption
+                TextView txtDate =
+                        new TextView(StockActivity.this);
+
+                txtDate.setText(
+                        "Expiration : " +
+                                formaterDate(produit.dateExpiration)
+                );
+                txtDate.setTextSize(14);
+                txtDate.setTextColor(Color.DKGRAY);
+
+                // Statut du produit
+                TextView txtStatut =
+                        new TextView(StockActivity.this);
+
+                long jours = joursRestants(
+                        produit.dateExpiration
+                );
+
+                if (jours < 0) {
+                    txtStatut.setText("PÉRIMÉ");
+                    txtStatut.setTextColor(Color.RED);
+
+                } else if (jours <= 3) {
+                    txtStatut.setText(
+                            "À consommer rapidement"
+                    );
+                    txtStatut.setTextColor(
+                            Color.rgb(230, 120, 0)
+                    );
+
+                } else {
+                    txtStatut.setText("Disponible");
+                    txtStatut.setTextColor(
+                            Color.rgb(46, 125, 50)
+                    );
+                }
+
+                txtStatut.setTypeface(null, Typeface.BOLD);
+                txtStatut.setTextSize(13);
+
+                // Ajouter les textes dans la carte
+                carte.addView(txtNom);
+                carte.addView(txtQuantite);
+                carte.addView(txtDate);
+                carte.addView(txtStatut);
+
+                return carte;
+            }
+        };
+
+        listStock.setAdapter(adapter);
+        actualiserNombre();
+
+        // Choisir une date
+        btnDateStock.setOnClickListener(v -> {
+
+            Calendar calendrier = Calendar.getInstance();
+
+            DatePickerDialog dialogue =
+                    new DatePickerDialog(
+                            StockActivity.this,
+                            (view, annee, mois, jour) -> {
+
+                                dateSelectionnee =
+                                        Calendar.getInstance();
+
+                                dateSelectionnee.set(
+                                        annee, mois, jour,
+                                        0, 0, 0
+                                );
+                                dateSelectionnee.set(
+                                        Calendar.MILLISECOND, 0
+                                );
+
+                                btnDateStock.setText(
+                                        "Expiration : " +
+                                                formaterDate(
+                                                        dateSelectionnee
+                                                                .getTimeInMillis()
+                                                )
+                                );
+                            },
+                            calendrier.get(Calendar.YEAR),
+                            calendrier.get(Calendar.MONTH),
+                            calendrier.get(Calendar.DAY_OF_MONTH)
+                    );
+
+            dialogue.show();
         });
+
+        // Ajouter un nouveau produit
+        btnAjouterStock.setOnClickListener(v -> {
+
+            String nom = editNomStock.getText()
+                    .toString().trim();
+
+            String quantite = editQuantiteStock.getText()
+                    .toString().trim();
+
+            if (nom.isEmpty() || quantite.isEmpty()
+                    || dateSelectionnee == null) {
+
+                Toast.makeText(
+                        this,
+                        "Remplissez tous les champs",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                return;
+            }
+
+            produitsStock.add(
+                    new ProduitStock(
+                            nom,
+                            quantite,
+                            dateSelectionnee.getTimeInMillis()
+                    )
+            );
+
+            adapter.notifyDataSetChanged();
+            actualiserNombre();
+
+            editNomStock.setText("");
+            editQuantiteStock.setText("");
+            dateSelectionnee = null;
+
+            btnDateStock.setText(
+                    "Choisir la date de péremption"
+            );
+
+            Toast.makeText(
+                    this,
+                    "Produit ajouté au stock",
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
+
+        // Clic simple : modifier la quantité
+        listStock.setOnItemClickListener(
+                (parent, view, position, id) -> {
+
+                    ProduitStock produit =
+                            produitsStock.get(position);
+
+                    EditText champ = new EditText(this);
+                    champ.setSingleLine(true);
+                    champ.setText(produit.quantite);
+                    champ.setSelectAllOnFocus(true);
+
+                    LinearLayout conteneur =
+                            new LinearLayout(this);
+                    conteneur.setPadding(40, 10, 40, 10);
+                    conteneur.addView(champ);
+
+                    new AlertDialog.Builder(this)
+                            .setTitle("Modifier la quantité")
+                            .setMessage(produit.nom)
+                            .setView(conteneur)
+                            .setPositiveButton(
+                                    "Enregistrer",
+                                    (dialog, which) -> {
+
+                                        String nouvelleQuantite =
+                                                champ.getText()
+                                                        .toString()
+                                                        .trim();
+
+                                        if (!nouvelleQuantite.isEmpty()) {
+
+                                            produit.quantite =
+                                                    nouvelleQuantite;
+
+                                            adapter.notifyDataSetChanged();
+
+                                            Toast.makeText(
+                                                    this,
+                                                    "Quantité modifiée",
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+                                        }
+                                    }
+                            )
+                            .setNegativeButton("Annuler", null)
+                            .show();
+                }
+        );
+
+        // Appui long : supprimer un produit
+        listStock.setOnItemLongClickListener(
+                (parent, view, position, id) -> {
+
+                    ProduitStock produit =
+                            produitsStock.get(position);
+
+                    new AlertDialog.Builder(this)
+                            .setTitle("Supprimer le produit")
+                            .setMessage(
+                                    "Voulez-vous supprimer "
+                                            + produit.nom + " ?"
+                            )
+                            .setPositiveButton(
+                                    "Supprimer",
+                                    (dialog, which) -> {
+
+                                        produitsStock.remove(produit);
+
+                                        adapter.notifyDataSetChanged();
+                                        actualiserNombre();
+
+                                        Toast.makeText(
+                                                this,
+                                                "Produit supprimé",
+                                                Toast.LENGTH_SHORT
+                                        ).show();
+                                    }
+                            )
+                            .setNegativeButton("Annuler", null)
+                            .show();
+
+                    return true;
+                }
+        );
+
+        // Retour à l'accueil
+        btnRetourStock.setOnClickListener(v -> finish());
+    }
+
+    // Ajouter des produits de démonstration
+    private void ajouterExemple(
+            String nom, String quantite, int jours) {
+
+        Calendar cal = Calendar.getInstance();
+
+        cal.add(Calendar.DAY_OF_YEAR, jours);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+
+        produitsStock.add(
+                new ProduitStock(
+                        nom, quantite, cal.getTimeInMillis()
+                )
+        );
+    }
+
+    // Formater la date
+    private String formaterDate(long date) {
+
+        SimpleDateFormat format =
+                new SimpleDateFormat(
+                        "dd/MM/yyyy", Locale.FRANCE
+                );
+
+        return format.format(new Date(date));
+    }
+
+    // Calcul du nombre de jours avant expiration
+    private long joursRestants(long dateExpiration) {
+
+        Calendar aujourdHui = Calendar.getInstance();
+        aujourdHui.set(Calendar.HOUR_OF_DAY, 0);
+        aujourdHui.set(Calendar.MINUTE, 0);
+        aujourdHui.set(Calendar.SECOND, 0);
+        aujourdHui.set(Calendar.MILLISECOND, 0);
+
+        Calendar expiration = Calendar.getInstance();
+        expiration.setTimeInMillis(dateExpiration);
+        expiration.set(Calendar.HOUR_OF_DAY, 0);
+        expiration.set(Calendar.MINUTE, 0);
+        expiration.set(Calendar.SECOND, 0);
+        expiration.set(Calendar.MILLISECOND, 0);
+
+        long difference =
+                expiration.getTimeInMillis()
+                        - aujourdHui.getTimeInMillis();
+
+        return Math.round(difference / 86400000.0);
+    }
+
+    // Mettre à jour le nombre de produits
+    private void actualiserNombre() {
+
+        txtNombreProduits.setText(
+                "Produits en stock ("
+                        + produitsStock.size() + ")"
+        );
     }
 }

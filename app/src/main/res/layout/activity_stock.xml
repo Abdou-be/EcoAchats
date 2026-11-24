@@ -1,21 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
     Projet : EcoAchats
     Fichier : activity_stock.xml
-    Description : Interface graphique de gestion des produits
-    disponibles en stock.
+    Description : Interface interactive de gestion du stock.
 
     Responsables :
     - OUELDHOUIS Yassine
     - BENFAL Abderrahmane
     - HESSANI Ahmed
 -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".StockActivity">
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F5FAF5">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mon stock"
+        android:textSize="27sp"
+        android:textStyle="bold"
+        android:textColor="#2E7D32"
+        android:gravity="center"
+        android:layout_marginBottom="6dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gérez vos produits et leurs dates de péremption"
+        android:textSize="14sp"
+        android:textColor="#666666"
+        android:gravity="center"
+        android:layout_marginBottom="14dp" />
+
+    <!-- Formulaire -->
+    <EditText
+        android:id="@+id/editNomStock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nom du produit"
+        android:inputType="textCapSentences"
+        android:singleLine="true" />
+
+    <EditText
+        android:id="@+id/editQuantiteStock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Quantité (ex : 2 L, 1 kg, 6 unités)"
+        android:inputType="text"
+        android:singleLine="true"
+        android:layout_marginTop="4dp" />
+
+    <Button
+        android:id="@+id/btnDateStock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Choisir la date de péremption"
+        android:backgroundTint="#607D8B"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnAjouterStock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="+ Ajouter au stock"
+        android:backgroundTint="#388E3C"
+        android:layout_marginTop="5dp" />
+
+    <!-- En-tête de la liste -->
+    <TextView
+        android:id="@+id/txtNombreProduits"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Produits en stock (0)"
+        android:textColor="#2E7D32"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Liste dynamique -->
+    <ListView
+        android:id="@+id/listStock"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp" />
+
+    <!-- Bouton Retour -->
+    <Button
+        android:id="@+id/btnRetourStock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Retour à l'accueil"
+        android:backgroundTint="#757575"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>

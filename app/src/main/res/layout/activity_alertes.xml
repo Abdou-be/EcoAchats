@@ -1,21 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
     Projet : EcoAchats
     Fichier : activity_alertes.xml
-    Description : Interface graphique affichant les produits
-    proches de leur date de péremption.
+    Description : Interface des alertes de péremption.
 
     Responsables :
     - OUELDHOUIS Yassine
     - BENFAL Abderrahmane
     - HESSANI Ahmed
 -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AlertesActivity">
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F5FAF5">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Alertes de péremption"
+        android:textColor="#2E7D32"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Surveillez les dates de vos produits"
+        android:textColor="#666666"
+        android:textSize="14sp"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/txtResumeAlertes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Chargement des alertes..."
+        android:textColor="#333333"
+        android:textSize="15sp"
+        android:layout_marginBottom="12dp" />
+
+    <Spinner
+        android:id="@+id/spinnerAlertes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#388E3C"
+        android:layout_marginBottom="12dp" />
+
+    <ListView
+        android:id="@+id/listAlertes"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp" />
+
+    <Button
+        android:id="@+id/btnActualiserAlertes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Actualiser les alertes"
+        android:backgroundTint="#388E3C" />
+
+    <Button
+        android:id="@+id/btnRetourAlertes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Retour à l'accueil"
+        android:backgroundTint="#757575"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>
