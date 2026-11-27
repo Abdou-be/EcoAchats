@@ -1,3 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Nom de l'application -->
     <string name="app_name">EcoAchats</string>
+
+    <!-- Accueil -->
+    <string name="titre_accueil">EcoAchats</string>
+    <string name="description_accueil">Gestion des achats et réduction du gaspillage</string>
+    <string name="menu_achats">Mes achats</string>
+    <string name="menu_stock">Mon stock</string>
+    <string name="menu_alertes">Alertes de péremption</string>
+    <string name="menu_gaspillage">Suivi du gaspillage</string>
+
+    <!-- Liste des achats -->
+    <string name="titre_achats">Ma liste d\'achats</string>
+    <string name="hint_produit">Nom du produit</string>
+    <string name="btn_ajouter_produit">Ajouter le produit</string>
+    <string name="btn_supprimer_produit">Supprimer le produit sélectionné</string>
+
+    <!-- Stock -->
+    <string name="titre_stock">Mon stock</string>
+    <string name="description_stock">Gérez vos produits et leurs dates de péremption</string>
+    <string name="hint_quantite_stock">Quantité (ex : 2 L, 1 kg, 6 unités)</string>
+    <string name="btn_date_stock">Choisir la date de péremption</string>
+    <string name="btn_ajouter_stock">+ Ajouter au stock</string>
+    <string name="nombre_produits_stock">Produits en stock (0)</string>
+
+    <!-- Alertes -->
+    <string name="titre_alertes">Alertes de péremption</string>
+    <string name="description_alertes">Surveillez les dates de vos produits</string>
+    <string name="chargement_alertes">Chargement des alertes...</string>
+    <string name="btn_actualiser_alertes">Actualiser les alertes</string>
+
+    <!-- Gaspillage -->
+    <string name="titre_gaspillage">Suivi du gaspillage</string>
+    <string name="description_gaspillage">Identifiez les pertes pour mieux les réduire</string>
+    <string name="hint_nom_gaspillage">Nom du produit gaspillé</string>
+    <string name="hint_quantite_gaspillage">Quantité (ex : 2 unités, 500 g)</string>
+    <string name="label_raison_gaspillage">Raison du gaspillage</string>
+    <string name="btn_ajouter_gaspillage">+ Enregistrer le gaspillage</string>
+    <string name="bilan_gaspillage">Produits gaspillés : 0</string>
+    <string name="conseil_gaspillage">Conseil : planifiez vos achats.</string>
+
+    <!-- Bouton commun -->
+    <string name="btn_retour">Retour à l\'accueil</string>
+
+    <!-- Accessibilité -->
+    <string name="description_logo">Logo EcoAchats</string>
+    <string name="btn_envoyer_stock">Envoyer au stock</string>
+    <!-- Textes du menu d'options -->
+    <string name="menu_apropos">À propos</string>
+    <string name="menu_conseils">Conseils anti-gaspillage</string>
 </resources>

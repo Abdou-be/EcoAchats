@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
     Projet : EcoAchats
     Fichier : activity_gaspillage.xml
@@ -18,33 +17,35 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#F5FAF5">
+    android:background="@color/eco_background">
 
+    <!-- Titre -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Suivi du gaspillage"
+        android:text="@string/titre_gaspillage"
         android:textSize="25sp"
         android:textStyle="bold"
-        android:textColor="#2E7D32"
+        android:textColor="@color/eco_green_dark"
         android:gravity="center"
         android:layout_marginBottom="6dp" />
 
+    <!-- Description -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Identifiez les pertes pour mieux les réduire"
+        android:text="@string/description_gaspillage"
         android:textSize="14sp"
-        android:textColor="#666666"
+        android:textColor="@color/eco_text_secondary"
         android:gravity="center"
         android:layout_marginBottom="12dp" />
 
-    <!-- Saisie du produit -->
+    <!-- Nom du produit -->
     <EditText
         android:id="@+id/editNomGaspillage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nom du produit gaspillé"
+        android:hint="@string/hint_nom_gaspillage"
         android:inputType="textCapSentences"
         android:singleLine="true" />
 
@@ -53,20 +54,21 @@
         android:id="@+id/editQuantiteGaspillage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Quantité (ex : 2 unités, 500 g)"
+        android:hint="@string/hint_quantite_gaspillage"
         android:inputType="text"
         android:singleLine="true" />
 
-    <!-- Choix du motif -->
+    <!-- Raison du gaspillage -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Raison du gaspillage"
+        android:text="@string/label_raison_gaspillage"
         android:textStyle="bold"
-        android:textColor="#444444"
+        android:textColor="@color/eco_text_dark"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="4dp" />
 
+    <!-- Choix de la raison -->
     <Spinner
         android:id="@+id/spinnerRaison"
         android:layout_width="match_parent"
@@ -77,8 +79,8 @@
         android:id="@+id/btnAjouterGaspillage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="+ Enregistrer le gaspillage"
-        android:backgroundTint="#388E3C"
+        android:text="@string/btn_ajouter_gaspillage"
+        android:backgroundTint="@color/eco_green"
         android:layout_marginTop="8dp" />
 
     <!-- Bilan -->
@@ -86,23 +88,24 @@
         android:id="@+id/txtBilanGaspillage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Produits gaspillés : 0"
-        android:textColor="#2E7D32"
+        android:text="@string/bilan_gaspillage"
+        android:textColor="@color/eco_green_dark"
         android:textStyle="bold"
         android:textSize="17sp"
         android:layout_marginTop="14dp"
         android:layout_marginBottom="6dp" />
 
+    <!-- Conseil -->
     <TextView
         android:id="@+id/txtConseilGaspillage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Conseil : planifiez vos achats."
-        android:textColor="#555555"
+        android:text="@string/conseil_gaspillage"
+        android:textColor="@color/eco_text_secondary"
         android:textSize="13sp"
         android:layout_marginBottom="8dp" />
 
-    <!-- Historique -->
+    <!-- Historique du gaspillage -->
     <ListView
         android:id="@+id/listGaspillage"
         android:layout_width="match_parent"
@@ -111,12 +114,13 @@
         android:divider="@android:color/transparent"
         android:dividerHeight="8dp" />
 
+    <!-- Retour -->
     <Button
         android:id="@+id/btnRetourGaspillage"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Retour à l'accueil"
-        android:backgroundTint="#757575"
+        android:text="@string/btn_retour"
+        android:backgroundTint="@color/eco_gray"
         android:layout_marginTop="8dp" />
 
 </LinearLayout>

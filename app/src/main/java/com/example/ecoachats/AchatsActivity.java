@@ -1,15 +1,17 @@
 /*
  * Projet : EcoAchats
  * Fichier : AchatsActivity.java
- * Description : Gestion de la liste des achats.
+ * Description : Gestion des achats et transfert vers le stock.
  *
  * Responsables :
  * - OUELDHOUIS Yassine
  * - BENFAL Abderrahmane
  * - HESSANI Ahmed
  */
+
 package com.example.ecoachats;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -23,16 +25,16 @@ import java.util.ArrayList;
 
 public class AchatsActivity extends AppCompatActivity {
 
-    // Déclaration des composants
     EditText editProduit;
-    Button btnAjouter, btnSupprimer, btnRetour;
+
+    Button btnAjouter, btnSupprimer;
+    Button btnEnvoyerStock, btnRetour;
+
     ListView listProduits;
 
-    // Liste des produits
     ArrayList<String> produits;
     ArrayAdapter<String> adapter;
 
-    // Position du produit sélectionné
     int positionSelectionnee = -1;
 
     @Override
@@ -40,56 +42,54 @@ public class AchatsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_achats);
 
-        // Récupérer les composants XML
+        // Récupération des composants XML
         editProduit = findViewById(R.id.editProduit);
         btnAjouter = findViewById(R.id.btnAjouter);
         btnSupprimer = findViewById(R.id.btnSupprimer);
+        btnEnvoyerStock = findViewById(R.id.btnEnvoyerStock);
         btnRetour = findViewById(R.id.btnRetour);
         listProduits = findViewById(R.id.listProduits);
 
-        // Initialiser les données fictives
+        // Données fictives
         produits = new ArrayList<>();
         produits.add("Lait");
         produits.add("Pain");
         produits.add("Tomates");
 
-        // Créer l'adaptateur
+        // Affichage de la liste
         adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_list_item_1,
                 produits
         );
 
-        // Relier l'adaptateur à la ListView
         listProduits.setAdapter(adapter);
 
-        // Bouton Ajouter
+        // Ajouter un produit
         btnAjouter.setOnClickListener(v -> {
 
-            String nomProduit =
-                    editProduit.getText().toString().trim();
+            String nom = editProduit.getText()
+                    .toString().trim();
 
-            if (nomProduit.isEmpty()) {
+            if (nom.isEmpty()) {
                 Toast.makeText(
                         this,
                         "Veuillez saisir un produit",
                         Toast.LENGTH_SHORT
                 ).show();
-            } else {
-                produits.add(nomProduit);
-
-                // Actualiser la liste
-                adapter.notifyDataSetChanged();
-
-                // Vider le champ
-                editProduit.setText("");
-
-                Toast.makeText(
-                        this,
-                        "Produit ajouté",
-                        Toast.LENGTH_SHORT
-                ).show();
+                return;
             }
+
+            produits.add(nom);
+            positionSelectionnee = -1;
+            adapter.notifyDataSetChanged();
+            editProduit.setText("");
+
+            Toast.makeText(
+                    this,
+                    "Produit ajouté",
+                    Toast.LENGTH_SHORT
+            ).show();
         });
 
         // Sélectionner un produit
@@ -107,7 +107,38 @@ public class AchatsActivity extends AppCompatActivity {
                 }
         );
 
-        // Bouton Supprimer
+        // NOUVEAU : envoyer le produit au stock
+        btnEnvoyerStock.setOnClickListener(v -> {
+
+            if (positionSelectionnee == -1) {
+                Toast.makeText(
+                        this,
+                        "Sélectionnez d'abord un produit",
+                        Toast.LENGTH_SHORT
+                ).show();
+                return;
+            }
+
+            String produitChoisi =
+                    produits.get(positionSelectionnee);
+
+            // Intent explicite vers StockActivity
+            Intent intent = new Intent(
+                    AchatsActivity.this,
+                    StockActivity.class
+            );
+
+            // Transmission du nom du produit
+            intent.putExtra(
+                    "nom_produit",
+                    produitChoisi
+            );
+
+            // Ouverture de StockActivity
+            startActivity(intent);
+        });
+
+        // Supprimer un produit sélectionné
         btnSupprimer.setOnClickListener(v -> {
 
             if (positionSelectionnee == -1) {
@@ -116,27 +147,22 @@ public class AchatsActivity extends AppCompatActivity {
                         "Sélectionnez un produit",
                         Toast.LENGTH_SHORT
                 ).show();
-            } else {
-
-                produits.remove(positionSelectionnee);
-
-                // Actualiser la liste
-                adapter.notifyDataSetChanged();
-
-                // Réinitialiser la sélection
-                positionSelectionnee = -1;
-
-                Toast.makeText(
-                        this,
-                        "Produit supprimé",
-                        Toast.LENGTH_SHORT
-                ).show();
+                return;
             }
+
+            produits.remove(positionSelectionnee);
+            positionSelectionnee = -1;
+
+            adapter.notifyDataSetChanged();
+
+            Toast.makeText(
+                    this,
+                    "Produit supprimé",
+                    Toast.LENGTH_SHORT
+            ).show();
         });
 
-        // Bouton Retour
-        btnRetour.setOnClickListener(v -> {
-            finish();
-        });
+        // Retour à l'accueil
+        btnRetour.setOnClickListener(v -> finish());
     }
 }

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
     Projet : EcoAchats
     Fichier : activity_alertes.xml
@@ -18,43 +17,48 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#F5FAF5">
+    android:background="@color/eco_background">
 
+    <!-- Titre -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="Alertes de péremption"
-        android:textColor="#2E7D32"
+        android:text="@string/titre_alertes"
+        android:textColor="@color/eco_green_dark"
         android:textSize="25sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
 
+    <!-- Description -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="Surveillez les dates de vos produits"
-        android:textColor="#666666"
+        android:text="@string/description_alertes"
+        android:textColor="@color/eco_text_secondary"
         android:textSize="14sp"
         android:layout_marginBottom="16dp" />
 
+    <!-- Résumé des alertes -->
     <TextView
         android:id="@+id/txtResumeAlertes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Chargement des alertes..."
-        android:textColor="#333333"
+        android:text="@string/chargement_alertes"
+        android:textColor="@color/eco_text_dark"
         android:textSize="15sp"
         android:layout_marginBottom="12dp" />
 
+    <!-- Filtre des produits -->
     <Spinner
         android:id="@+id/spinnerAlertes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#388E3C"
+        android:backgroundTint="@color/eco_green"
         android:layout_marginBottom="12dp" />
 
+    <!-- Liste des alertes -->
     <ListView
         android:id="@+id/listAlertes"
         android:layout_width="match_parent"
@@ -63,19 +67,21 @@
         android:divider="@android:color/transparent"
         android:dividerHeight="10dp" />
 
+    <!-- Actualiser -->
     <Button
         android:id="@+id/btnActualiserAlertes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Actualiser les alertes"
-        android:backgroundTint="#388E3C" />
+        android:text="@string/btn_actualiser_alertes"
+        android:backgroundTint="@color/eco_green" />
 
+    <!-- Retour -->
     <Button
         android:id="@+id/btnRetourAlertes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Retour à l'accueil"
-        android:backgroundTint="#757575"
+        android:text="@string/btn_retour"
+        android:backgroundTint="@color/eco_gray"
         android:layout_marginTop="8dp" />
 
 </LinearLayout>

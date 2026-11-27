@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- Couleurs principales EcoAchats -->
+    <color name="eco_green_dark">#2E7D32</color>
+    <color name="eco_green">#388E3C</color>
+    <color name="eco_background">#F5FAF5</color>
+
+    <!-- Couleurs secondaires -->
+    <color name="eco_blue_gray">#607D8B</color>
+    <color name="eco_orange">#D84315</color>
+    <color name="eco_gray">#757575</color>
+
+    <!-- Couleurs de texte -->
+    <color name="eco_text_dark">#333333</color>
+    <color name="eco_text_secondary">#666666</color>
+
+    <!-- Statuts -->
+    <color name="eco_danger">#C62828</color>
+    <color name="eco_warning">#EF6C00</color>
+    <color name="eco_success">#2E7D32</color>
+
+    <!-- Couleurs standards -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
 </resources>

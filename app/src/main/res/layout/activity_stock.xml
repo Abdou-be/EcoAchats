@@ -18,68 +18,73 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#F5FAF5">
+    android:background="@color/eco_background">
 
+    <!-- Titre -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Mon stock"
+        android:text="@string/titre_stock"
         android:textSize="27sp"
         android:textStyle="bold"
-        android:textColor="#2E7D32"
+        android:textColor="@color/eco_green_dark"
         android:gravity="center"
         android:layout_marginBottom="6dp" />
 
+    <!-- Description -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Gérez vos produits et leurs dates de péremption"
+        android:text="@string/description_stock"
         android:textSize="14sp"
-        android:textColor="#666666"
+        android:textColor="@color/eco_text_secondary"
         android:gravity="center"
         android:layout_marginBottom="14dp" />
 
-    <!-- Formulaire -->
+    <!-- Nom du produit -->
     <EditText
         android:id="@+id/editNomStock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nom du produit"
+        android:hint="@string/hint_produit"
         android:inputType="textCapSentences"
         android:singleLine="true" />
 
+    <!-- Quantité -->
     <EditText
         android:id="@+id/editQuantiteStock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Quantité (ex : 2 L, 1 kg, 6 unités)"
+        android:hint="@string/hint_quantite_stock"
         android:inputType="text"
         android:singleLine="true"
         android:layout_marginTop="4dp" />
 
+    <!-- Calendrier -->
     <Button
         android:id="@+id/btnDateStock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Choisir la date de péremption"
-        android:backgroundTint="#607D8B"
+        android:text="@string/btn_date_stock"
+        android:backgroundTint="@color/eco_blue_gray"
         android:layout_marginTop="8dp" />
 
+    <!-- Ajouter au stock -->
     <Button
         android:id="@+id/btnAjouterStock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="+ Ajouter au stock"
-        android:backgroundTint="#388E3C"
+        android:text="@string/btn_ajouter_stock"
+        android:backgroundTint="@color/eco_green"
         android:layout_marginTop="5dp" />
 
-    <!-- En-tête de la liste -->
+    <!-- Nombre de produits -->
     <TextView
         android:id="@+id/txtNombreProduits"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Produits en stock (0)"
-        android:textColor="#2E7D32"
+        android:text="@string/nombre_produits_stock"
+        android:textColor="@color/eco_green_dark"
         android:textSize="17sp"
         android:textStyle="bold"
         android:layout_marginTop="16dp"
@@ -94,13 +99,13 @@
         android:divider="@android:color/transparent"
         android:dividerHeight="10dp" />
 
-    <!-- Bouton Retour -->
+    <!-- Retour -->
     <Button
         android:id="@+id/btnRetourStock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Retour à l'accueil"
-        android:backgroundTint="#757575"
+        android:text="@string/btn_retour"
+        android:backgroundTint="@color/eco_gray"
         android:layout_marginTop="8dp" />
 
 </LinearLayout>

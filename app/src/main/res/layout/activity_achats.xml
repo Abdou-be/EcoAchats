@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <!--
     Projet : EcoAchats
     Fichier : activity_achats.xml
-    Description : Interface graphique de gestion des listes d'achats.
+    Description : Interface de gestion des achats.
 
     Responsables :
     - OUELDHOUIS Yassine
     - BENFAL Abderrahmane
     - HESSANI Ahmed
 -->
+
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
@@ -16,15 +18,15 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="20dp"
-    android:background="#F5FAF5">
+    android:background="@color/eco_background">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Ma liste d'achats"
+        android:text="@string/titre_achats"
         android:textSize="26sp"
         android:textStyle="bold"
-        android:textColor="#2E7D32"
+        android:textColor="@color/eco_green_dark"
         android:gravity="center"
         android:layout_marginBottom="24dp" />
 
@@ -32,15 +34,15 @@
         android:id="@+id/editProduit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nom du produit"
+        android:hint="@string/hint_produit"
         android:inputType="textCapSentences" />
 
     <Button
         android:id="@+id/btnAjouter"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Ajouter le produit"
-        android:backgroundTint="#388E3C"
+        android:text="@string/btn_ajouter_produit"
+        android:backgroundTint="@color/eco_green"
         android:layout_marginTop="12dp" />
 
     <ListView
@@ -50,20 +52,29 @@
         android:layout_weight="1"
         android:layout_marginTop="16dp" />
 
+    <!-- Nouveau bouton : transmettre le produit -->
+    <Button
+        android:id="@+id/btnEnvoyerStock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_envoyer_stock"
+        android:backgroundTint="@color/eco_blue_gray"
+        android:layout_marginTop="8dp" />
+
     <Button
         android:id="@+id/btnSupprimer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Supprimer le produit sélectionné"
-        android:backgroundTint="#D84315"
-        android:layout_marginTop="12dp" />
+        android:text="@string/btn_supprimer_produit"
+        android:backgroundTint="@color/eco_orange"
+        android:layout_marginTop="8dp" />
 
     <Button
         android:id="@+id/btnRetour"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Retour à l'accueil"
-        android:backgroundTint="#757575"
-        android:layout_marginTop="12dp" />
+        android:text="@string/btn_retour"
+        android:backgroundTint="@color/eco_gray"
+        android:layout_marginTop="8dp" />
 
 </LinearLayout>

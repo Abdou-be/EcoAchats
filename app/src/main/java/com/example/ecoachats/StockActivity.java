@@ -8,13 +8,13 @@
  * - BENFAL Abderrahmane
  * - HESSANI Ahmed
  */
+
 package com.example.ecoachats;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,22 +33,23 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
 
 public class StockActivity extends AppCompatActivity {
 
+    // Déclaration des composants
     EditText editNomStock, editQuantiteStock;
     Button btnDateStock, btnAjouterStock, btnRetourStock;
     TextView txtNombreProduits;
     ListView listStock;
 
+    // Liste des produits et adaptateur
     ArrayList<ProduitStock> produitsStock;
     ArrayAdapter<ProduitStock> adapter;
 
     // Date choisie par l'utilisateur
     Calendar dateSelectionnee = null;
 
-    // Classe représentant un produit
+    // Classe représentant un produit en stock
     static class ProduitStock {
 
         String nom;
@@ -57,6 +58,7 @@ public class StockActivity extends AppCompatActivity {
 
         ProduitStock(String nom, String quantite,
                      long dateExpiration) {
+
             this.nom = nom;
             this.quantite = quantite;
             this.dateExpiration = dateExpiration;
@@ -68,8 +70,18 @@ public class StockActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stock);
 
-        // Récupérer les composants XML
+        // Récupération des composants XML
         editNomStock = findViewById(R.id.editNomStock);
+
+// Récupérer le nom transmis depuis AchatsActivity
+        String nomRecu = getIntent().getStringExtra("nom_produit");
+
+// Préremplir le champ si un produit a été transmis
+        if (nomRecu != null && !nomRecu.isEmpty()) {
+            editNomStock.setText(nomRecu);
+        }
+
+
         editQuantiteStock =
                 findViewById(R.id.editQuantiteStock);
 
@@ -79,20 +91,23 @@ public class StockActivity extends AppCompatActivity {
 
         txtNombreProduits =
                 findViewById(R.id.txtNombreProduits);
+
         listStock = findViewById(R.id.listStock);
 
         // Création de la liste
         produitsStock = new ArrayList<>();
 
-        // Quelques données fictives de démonstration
+        // Produits fictifs de démonstration
         ajouterExemple("Lait", "2 L", 2);
         ajouterExemple("Yaourt", "6 unités", 5);
         ajouterExemple("Riz", "1 kg", 120);
 
-        // Création de l'adaptateur personnalisé
+        // Création de l'ArrayAdapter personnalisé
         adapter = new ArrayAdapter<ProduitStock>(
-                this, android.R.layout.simple_list_item_1,
-                produitsStock) {
+                this,
+                android.R.layout.simple_list_item_1,
+                produitsStock
+        ) {
 
             @Override
             public View getView(int position,
@@ -101,22 +116,19 @@ public class StockActivity extends AppCompatActivity {
 
                 ProduitStock produit = getItem(position);
 
-                // Carte verticale
+                // Création de la carte
                 LinearLayout carte =
                         new LinearLayout(StockActivity.this);
 
                 carte.setOrientation(LinearLayout.VERTICAL);
                 carte.setPadding(18, 14, 18, 14);
 
-                // Fond blanc avec coins arrondis
-                GradientDrawable fond =
-                        new GradientDrawable();
+                // Application du Drawable Shape
+                carte.setBackgroundResource(
+                        R.drawable.fond_carte
+                );
 
-                fond.setColor(Color.WHITE);
-                fond.setCornerRadius(18);
-                fond.setStroke(2, Color.rgb(220, 230, 220));
-
-                carte.setBackground(fond);
+                // Légère élévation de la carte
                 carte.setElevation(3);
 
                 // Nom du produit
@@ -126,7 +138,9 @@ public class StockActivity extends AppCompatActivity {
                 txtNom.setText(produit.nom);
                 txtNom.setTextSize(18);
                 txtNom.setTypeface(null, Typeface.BOLD);
-                txtNom.setTextColor(Color.rgb(46, 125, 50));
+                txtNom.setTextColor(
+                        Color.rgb(46, 125, 50)
+                );
 
                 // Quantité
                 TextView txtQuantite =
@@ -135,6 +149,7 @@ public class StockActivity extends AppCompatActivity {
                 txtQuantite.setText(
                         "Quantité : " + produit.quantite
                 );
+
                 txtQuantite.setTextSize(14);
                 txtQuantite.setTextColor(Color.DKGRAY);
 
@@ -146,6 +161,7 @@ public class StockActivity extends AppCompatActivity {
                         "Expiration : " +
                                 formaterDate(produit.dateExpiration)
                 );
+
                 txtDate.setTextSize(14);
                 txtDate.setTextColor(Color.DKGRAY);
 
@@ -158,19 +174,24 @@ public class StockActivity extends AppCompatActivity {
                 );
 
                 if (jours < 0) {
+
                     txtStatut.setText("PÉRIMÉ");
                     txtStatut.setTextColor(Color.RED);
 
                 } else if (jours <= 3) {
+
                     txtStatut.setText(
                             "À consommer rapidement"
                     );
+
                     txtStatut.setTextColor(
                             Color.rgb(230, 120, 0)
                     );
 
                 } else {
+
                     txtStatut.setText("Disponible");
+
                     txtStatut.setTextColor(
                             Color.rgb(46, 125, 50)
                     );
@@ -179,7 +200,7 @@ public class StockActivity extends AppCompatActivity {
                 txtStatut.setTypeface(null, Typeface.BOLD);
                 txtStatut.setTextSize(13);
 
-                // Ajouter les textes dans la carte
+                // Ajouter les éléments dans la carte
                 carte.addView(txtNom);
                 carte.addView(txtQuantite);
                 carte.addView(txtDate);
@@ -189,10 +210,11 @@ public class StockActivity extends AppCompatActivity {
             }
         };
 
+        // Relier l'adaptateur à la ListView
         listStock.setAdapter(adapter);
         actualiserNombre();
 
-        // Choisir une date
+        // Choisir la date de péremption
         btnDateStock.setOnClickListener(v -> {
 
             Calendar calendrier = Calendar.getInstance();
@@ -209,6 +231,7 @@ public class StockActivity extends AppCompatActivity {
                                         annee, mois, jour,
                                         0, 0, 0
                                 );
+
                                 dateSelectionnee.set(
                                         Calendar.MILLISECOND, 0
                                 );
@@ -229,7 +252,7 @@ public class StockActivity extends AppCompatActivity {
             dialogue.show();
         });
 
-        // Ajouter un nouveau produit
+        // Ajouter un produit au stock
         btnAjouterStock.setOnClickListener(v -> {
 
             String nom = editNomStock.getText()
@@ -238,6 +261,7 @@ public class StockActivity extends AppCompatActivity {
             String quantite = editQuantiteStock.getText()
                     .toString().trim();
 
+            // Vérification des champs
             if (nom.isEmpty() || quantite.isEmpty()
                     || dateSelectionnee == null) {
 
@@ -250,6 +274,7 @@ public class StockActivity extends AppCompatActivity {
                 return;
             }
 
+            // Ajouter le nouveau produit
             produitsStock.add(
                     new ProduitStock(
                             nom,
@@ -258,15 +283,17 @@ public class StockActivity extends AppCompatActivity {
                     )
             );
 
+            // Actualiser la liste
             adapter.notifyDataSetChanged();
             actualiserNombre();
 
+            // Vider le formulaire
             editNomStock.setText("");
             editQuantiteStock.setText("");
             dateSelectionnee = null;
 
             btnDateStock.setText(
-                    "Choisir la date de péremption"
+                    R.string.btn_date_stock
             );
 
             Toast.makeText(
@@ -290,6 +317,7 @@ public class StockActivity extends AppCompatActivity {
 
                     LinearLayout conteneur =
                             new LinearLayout(this);
+
                     conteneur.setPadding(40, 10, 40, 10);
                     conteneur.addView(champ);
 
@@ -380,7 +408,9 @@ public class StockActivity extends AppCompatActivity {
 
         produitsStock.add(
                 new ProduitStock(
-                        nom, quantite, cal.getTimeInMillis()
+                        nom,
+                        quantite,
+                        cal.getTimeInMillis()
                 )
         );
     }
@@ -390,16 +420,18 @@ public class StockActivity extends AppCompatActivity {
 
         SimpleDateFormat format =
                 new SimpleDateFormat(
-                        "dd/MM/yyyy", Locale.FRANCE
+                        "dd/MM/yyyy",
+                        Locale.FRANCE
                 );
 
         return format.format(new Date(date));
     }
 
-    // Calcul du nombre de jours avant expiration
+    // Calculer les jours restants
     private long joursRestants(long dateExpiration) {
 
         Calendar aujourdHui = Calendar.getInstance();
+
         aujourdHui.set(Calendar.HOUR_OF_DAY, 0);
         aujourdHui.set(Calendar.MINUTE, 0);
         aujourdHui.set(Calendar.SECOND, 0);
@@ -407,6 +439,7 @@ public class StockActivity extends AppCompatActivity {
 
         Calendar expiration = Calendar.getInstance();
         expiration.setTimeInMillis(dateExpiration);
+
         expiration.set(Calendar.HOUR_OF_DAY, 0);
         expiration.set(Calendar.MINUTE, 0);
         expiration.set(Calendar.SECOND, 0);

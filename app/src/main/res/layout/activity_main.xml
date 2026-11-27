@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <!--
     Projet : EcoAchats
     Fichier : activity_main.xml
-    Description : Interface graphique d'accueil de l'application EcoAchats.
+    Description : Interface d'accueil adaptée aux modes
+                  portrait et paysage.
 
     Responsables :
     - OUELDHOUIS Yassine
@@ -11,70 +11,84 @@
     - HESSANI Ahmed
 -->
 
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center"
-    android:background="#F5FAF5">
+    android:fillViewport="true"
+    android:background="@color/eco_background">
 
-    <ImageView
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:src="@drawable/logo_ecoachats"
-        android:contentDescription="Icône EcoAchats" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="EcoAchats"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textColor="#2E7D32"
-        android:layout_marginTop="16dp" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Gestion des achats et réduction du gaspillage"
-        android:textSize="16sp"
-        android:textColor="#444444"
-        android:gravity="center"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="28dp" />
-
-    <Button
-        android:id="@+id/btnAchats"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Mes achats"
-        android:backgroundTint="#388E3C"
-        android:layout_marginBottom="12dp" />
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center">
 
-    <Button
-        android:id="@+id/btnStock"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Mon stock"
-        android:backgroundTint="#388E3C"
-        android:layout_marginBottom="12dp" />
+        <!-- Logo EcoAchats -->
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/logo_ecoachats"
+            android:contentDescription="@string/description_logo" />
 
-    <Button
-        android:id="@+id/btnAlertes"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Alertes de péremption"
-        android:backgroundTint="#388E3C"
-        android:layout_marginBottom="12dp" />
+        <!-- Titre -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/titre_accueil"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="@color/eco_green_dark"
+            android:layout_marginTop="16dp" />
 
-    <Button
-        android:id="@+id/btnGaspillage"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Suivi du gaspillage"
-        android:backgroundTint="#388E3C" />
+        <!-- Description -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/description_accueil"
+            android:textSize="16sp"
+            android:textColor="@color/eco_text_secondary"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="28dp" />
 
-</LinearLayout>
+        <!-- Bouton Mes achats -->
+        <Button
+            android:id="@+id/btnAchats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_achats"
+            android:backgroundTint="@color/eco_green"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Bouton Mon stock -->
+        <Button
+            android:id="@+id/btnStock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_stock"
+            android:backgroundTint="@color/eco_green"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Bouton Alertes -->
+        <Button
+            android:id="@+id/btnAlertes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_alertes"
+            android:backgroundTint="@color/eco_green"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Bouton Gaspillage -->
+        <Button
+            android:id="@+id/btnGaspillage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_gaspillage"
+            android:backgroundTint="@color/eco_green" />
+
+    </LinearLayout>
+
+</ScrollView>
