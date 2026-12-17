@@ -1,7 +1,7 @@
 /*
  * Projet : EcoAchats
  * Fichier : StockActivity.java
- * Description : Gestion interactive du stock.
+ * Description : Gestion interactive du stock avec SQLite.
  *
  * Responsables :
  * - OUELDHOUIS Yassine
@@ -13,6 +13,7 @@ package com.example.ecoachats;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -36,29 +37,36 @@ import java.util.Locale;
 
 public class StockActivity extends AppCompatActivity {
 
-    // Déclaration des composants
-    EditText editNomStock, editQuantiteStock;
-    Button btnDateStock, btnAjouterStock, btnRetourStock;
-    TextView txtNombreProduits;
-    ListView listStock;
+    // Composants de l'interface
+    private EditText editNomStock, editQuantiteStock;
+    private Button btnDateStock, btnAjouterStock, btnRetourStock;
+    private TextView txtNombreProduits;
+    private ListView listStock;
 
-    // Liste des produits et adaptateur
-    ArrayList<ProduitStock> produitsStock;
-    ArrayAdapter<ProduitStock> adapter;
+    // Liste utilisée uniquement pour l'affichage
+    private ArrayList<ProduitStock> produitsStock;
+    private ArrayAdapter<ProduitStock> adapter;
 
-    // Date choisie par l'utilisateur
-    Calendar dateSelectionnee = null;
+    // Base de données SQLite
+    private DatabaseHelper dbHelper;
+
+    // Date sélectionnée dans le DatePickerDialog
+    private Calendar dateSelectionnee = null;
 
     // Classe représentant un produit en stock
     static class ProduitStock {
 
+        long id;
         String nom;
         String quantite;
         long dateExpiration;
 
-        ProduitStock(String nom, String quantite,
+        ProduitStock(long id,
+                     String nom,
+                     String quantite,
                      long dateExpiration) {
 
+            this.id = id;
             this.nom = nom;
             this.quantite = quantite;
             this.dateExpiration = dateExpiration;
@@ -68,19 +76,14 @@ public class StockActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_stock);
 
-        // Récupération des composants XML
+        // =====================================
+        // 1. Récupération des composants XML
+        // =====================================
+
         editNomStock = findViewById(R.id.editNomStock);
-
-// Récupérer le nom transmis depuis AchatsActivity
-        String nomRecu = getIntent().getStringExtra("nom_produit");
-
-// Préremplir le champ si un produit a été transmis
-        if (nomRecu != null && !nomRecu.isEmpty()) {
-            editNomStock.setText(nomRecu);
-        }
-
 
         editQuantiteStock =
                 findViewById(R.id.editQuantiteStock);
@@ -94,15 +97,31 @@ public class StockActivity extends AppCompatActivity {
 
         listStock = findViewById(R.id.listStock);
 
-        // Création de la liste
+        // =====================================
+        // 2. Récupérer le produit depuis Achats
+        // =====================================
+
+        String nomRecu = getIntent()
+                .getStringExtra("nom_produit");
+
+        if (nomRecu != null && !nomRecu.isEmpty()) {
+            editNomStock.setText(nomRecu);
+        }
+
+        // =====================================
+        // 3. Initialisation de SQLite
+        // =====================================
+
+        dbHelper = new DatabaseHelper(this);
+
+        // ArrayList utilisée pour afficher les données
+        // récupérées depuis SQLite
         produitsStock = new ArrayList<>();
 
-        // Produits fictifs de démonstration
-        ajouterExemple("Lait", "2 L", 2);
-        ajouterExemple("Yaourt", "6 unités", 5);
-        ajouterExemple("Riz", "1 kg", 120);
+        // =====================================
+        // 4. Adaptateur personnalisé des cartes
+        // =====================================
 
-        // Création de l'ArrayAdapter personnalisé
         adapter = new ArrayAdapter<ProduitStock>(
                 this,
                 android.R.layout.simple_list_item_1,
@@ -123,12 +142,11 @@ public class StockActivity extends AppCompatActivity {
                 carte.setOrientation(LinearLayout.VERTICAL);
                 carte.setPadding(18, 14, 18, 14);
 
-                // Application du Drawable Shape
+                // Design existant conservé
                 carte.setBackgroundResource(
                         R.drawable.fond_carte
                 );
 
-                // Légère élévation de la carte
                 carte.setElevation(3);
 
                 // Nom du produit
@@ -191,7 +209,6 @@ public class StockActivity extends AppCompatActivity {
                 } else {
 
                     txtStatut.setText("Disponible");
-
                     txtStatut.setTextColor(
                             Color.rgb(46, 125, 50)
                     );
@@ -200,7 +217,7 @@ public class StockActivity extends AppCompatActivity {
                 txtStatut.setTypeface(null, Typeface.BOLD);
                 txtStatut.setTextSize(13);
 
-                // Ajouter les éléments dans la carte
+                // Ajout des informations dans la carte
                 carte.addView(txtNom);
                 carte.addView(txtQuantite);
                 carte.addView(txtDate);
@@ -210,11 +227,18 @@ public class StockActivity extends AppCompatActivity {
             }
         };
 
-        // Relier l'adaptateur à la ListView
         listStock.setAdapter(adapter);
-        actualiserNombre();
 
-        // Choisir la date de péremption
+        // =====================================
+        // 5. Afficher les données SQLite
+        // =====================================
+
+        chargerStock();
+
+        // =====================================
+        // 6. Choisir la date de péremption
+        // =====================================
+
         btnDateStock.setOnClickListener(v -> {
 
             Calendar calendrier = Calendar.getInstance();
@@ -252,18 +276,23 @@ public class StockActivity extends AppCompatActivity {
             dialogue.show();
         });
 
-        // Ajouter un produit au stock
+        // =====================================
+        // 7. Ajouter un produit dans SQLite
+        // =====================================
+
         btnAjouterStock.setOnClickListener(v -> {
 
             String nom = editNomStock.getText()
-                    .toString().trim();
+                    .toString()
+                    .trim();
 
             String quantite = editQuantiteStock.getText()
-                    .toString().trim();
+                    .toString()
+                    .trim();
 
-            // Vérification des champs
-            if (nom.isEmpty() || quantite.isEmpty()
-                    || dateSelectionnee == null) {
+            if (nom.isEmpty() ||
+                    quantite.isEmpty() ||
+                    dateSelectionnee == null) {
 
                 Toast.makeText(
                         this,
@@ -274,36 +303,47 @@ public class StockActivity extends AppCompatActivity {
                 return;
             }
 
-            // Ajouter le nouveau produit
-            produitsStock.add(
-                    new ProduitStock(
-                            nom,
-                            quantite,
-                            dateSelectionnee.getTimeInMillis()
-                    )
+            // Enregistrement dans SQLite
+            long resultat = dbHelper.ajouterStock(
+                    nom,
+                    quantite,
+                    dateSelectionnee.getTimeInMillis()
             );
 
-            // Actualiser la liste
-            adapter.notifyDataSetChanged();
-            actualiserNombre();
+            if (resultat != -1) {
 
-            // Vider le formulaire
-            editNomStock.setText("");
-            editQuantiteStock.setText("");
-            dateSelectionnee = null;
+                // Recharger les produits depuis SQLite
+                chargerStock();
 
-            btnDateStock.setText(
-                    R.string.btn_date_stock
-            );
+                // Réinitialiser le formulaire
+                editNomStock.setText("");
+                editQuantiteStock.setText("");
+                dateSelectionnee = null;
 
-            Toast.makeText(
-                    this,
-                    "Produit ajouté au stock",
-                    Toast.LENGTH_SHORT
-            ).show();
+                btnDateStock.setText(
+                        R.string.btn_date_stock
+                );
+
+                Toast.makeText(
+                        this,
+                        "Produit enregistré dans SQLite",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+            } else {
+
+                Toast.makeText(
+                        this,
+                        "Erreur lors de l'ajout",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
         });
 
-        // Clic simple : modifier la quantité
+        // =====================================
+        // 8. Clic simple : modifier la quantité
+        // =====================================
+
         listStock.setOnItemClickListener(
                 (parent, view, position, id) -> {
 
@@ -311,6 +351,7 @@ public class StockActivity extends AppCompatActivity {
                             produitsStock.get(position);
 
                     EditText champ = new EditText(this);
+
                     champ.setSingleLine(true);
                     champ.setText(produit.quantite);
                     champ.setSelectAllOnFocus(true);
@@ -334,16 +375,38 @@ public class StockActivity extends AppCompatActivity {
                                                         .toString()
                                                         .trim();
 
-                                        if (!nouvelleQuantite.isEmpty()) {
-
-                                            produit.quantite =
-                                                    nouvelleQuantite;
-
-                                            adapter.notifyDataSetChanged();
+                                        if (nouvelleQuantite.isEmpty()) {
 
                                             Toast.makeText(
                                                     this,
-                                                    "Quantité modifiée",
+                                                    "Quantité vide",
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+
+                                            return;
+                                        }
+
+                                        int resultat =
+                                                dbHelper.modifierQuantiteStock(
+                                                        produit.id,
+                                                        nouvelleQuantite
+                                                );
+
+                                        if (resultat > 0) {
+
+                                            chargerStock();
+
+                                            Toast.makeText(
+                                                    this,
+                                                    "Quantité modifiée dans SQLite",
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+
+                                        } else {
+
+                                            Toast.makeText(
+                                                    this,
+                                                    "Modification impossible",
                                                     Toast.LENGTH_SHORT
                                             ).show();
                                         }
@@ -354,7 +417,10 @@ public class StockActivity extends AppCompatActivity {
                 }
         );
 
-        // Appui long : supprimer un produit
+        // =====================================
+        // 9. Appui long : supprimer un produit
+        // =====================================
+
         listStock.setOnItemLongClickListener(
                 (parent, view, position, id) -> {
 
@@ -371,16 +437,29 @@ public class StockActivity extends AppCompatActivity {
                                     "Supprimer",
                                     (dialog, which) -> {
 
-                                        produitsStock.remove(produit);
+                                        int resultat =
+                                                dbHelper.supprimerStock(
+                                                        produit.id
+                                                );
 
-                                        adapter.notifyDataSetChanged();
-                                        actualiserNombre();
+                                        if (resultat > 0) {
 
-                                        Toast.makeText(
-                                                this,
-                                                "Produit supprimé",
-                                                Toast.LENGTH_SHORT
-                                        ).show();
+                                            chargerStock();
+
+                                            Toast.makeText(
+                                                    this,
+                                                    "Produit supprimé de SQLite",
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+
+                                        } else {
+
+                                            Toast.makeText(
+                                                    this,
+                                                    "Suppression impossible",
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+                                        }
                                     }
                             )
                             .setNegativeButton("Annuler", null)
@@ -390,32 +469,75 @@ public class StockActivity extends AppCompatActivity {
                 }
         );
 
-        // Retour à l'accueil
+        // =====================================
+        // 10. Retour à l'accueil
+        // =====================================
+
         btnRetourStock.setOnClickListener(v -> finish());
     }
 
-    // Ajouter des produits de démonstration
-    private void ajouterExemple(
-            String nom, String quantite, int jours) {
+    // =========================================
+    // 11. Charger le stock depuis SQLite
+    // =========================================
 
-        Calendar cal = Calendar.getInstance();
+    private void chargerStock() {
 
-        cal.add(Calendar.DAY_OF_YEAR, jours);
-        cal.set(Calendar.HOUR_OF_DAY, 0);
-        cal.set(Calendar.MINUTE, 0);
-        cal.set(Calendar.SECOND, 0);
-        cal.set(Calendar.MILLISECOND, 0);
+        produitsStock.clear();
 
-        produitsStock.add(
-                new ProduitStock(
-                        nom,
-                        quantite,
-                        cal.getTimeInMillis()
-                )
-        );
+        Cursor cursor = dbHelper.afficherStock();
+
+        try {
+
+            int indexId =
+                    cursor.getColumnIndexOrThrow("_id");
+
+            int indexNom =
+                    cursor.getColumnIndexOrThrow("nom");
+
+            int indexQuantite =
+                    cursor.getColumnIndexOrThrow("quantite");
+
+            int indexDate =
+                    cursor.getColumnIndexOrThrow(
+                            "date_expiration"
+                    );
+
+            while (cursor.moveToNext()) {
+
+                long id = cursor.getLong(indexId);
+
+                String nom =
+                        cursor.getString(indexNom);
+
+                String quantite =
+                        cursor.getString(indexQuantite);
+
+                long dateExpiration = Long.parseLong(
+                        cursor.getString(indexDate)
+                );
+
+                produitsStock.add(
+                        new ProduitStock(
+                                id,
+                                nom,
+                                quantite,
+                                dateExpiration
+                        )
+                );
+            }
+
+        } finally {
+            cursor.close();
+        }
+
+        adapter.notifyDataSetChanged();
+        actualiserNombre();
     }
 
-    // Formater la date
+    // =========================================
+    // 12. Formater la date
+    // =========================================
+
     private String formaterDate(long date) {
 
         SimpleDateFormat format =
@@ -427,7 +549,10 @@ public class StockActivity extends AppCompatActivity {
         return format.format(new Date(date));
     }
 
-    // Calculer les jours restants
+    // =========================================
+    // 13. Calculer les jours restants
+    // =========================================
+
     private long joursRestants(long dateExpiration) {
 
         Calendar aujourdHui = Calendar.getInstance();
@@ -452,12 +577,42 @@ public class StockActivity extends AppCompatActivity {
         return Math.round(difference / 86400000.0);
     }
 
-    // Mettre à jour le nombre de produits
+    // =========================================
+    // 14. Actualiser le nombre de produits
+    // =========================================
+
     private void actualiserNombre() {
 
         txtNombreProduits.setText(
                 "Produits en stock ("
                         + produitsStock.size() + ")"
         );
+    }
+
+    // =========================================
+    // 15. Actualiser après retour à l'écran
+    // =========================================
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (dbHelper != null && adapter != null) {
+            chargerStock();
+        }
+    }
+
+    // =========================================
+    // 16. Fermer la connexion SQLite
+    // =========================================
+
+    @Override
+    protected void onDestroy() {
+
+        if (dbHelper != null) {
+            dbHelper.close();
+        }
+
+        super.onDestroy();
     }
 }

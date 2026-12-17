@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    Projet : EcoAchats
+    Fichier : menu_main.xml
+    Description : Menu d'options de l'écran d'accueil.
+
+    Responsables :
+    - OUELDHOUIS Yassine
+    - BENFAL Abderrahmane
+    - HESSANI Ahmed
+-->
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Action 1 : Informations sur le projet -->
+    <item
+        android:id="@+id/action_apropos"
+        android:title="@string/menu_apropos" />
+
+    <!-- Action 2 : Conseils anti-gaspillage -->
+    <item
+        android:id="@+id/action_conseils"
+        android:title="@string/menu_conseils" />
+
+</menu>

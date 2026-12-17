@@ -20,6 +20,7 @@
     android:padding="20dp"
     android:background="@color/eco_background">
 
+    <!-- Titre -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -30,21 +31,27 @@
         android:gravity="center"
         android:layout_marginBottom="24dp" />
 
+    <!-- Champ de saisie -->
     <EditText
         android:id="@+id/editProduit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/hint_produit"
-        android:inputType="textCapSentences" />
+        android:inputType="textCapSentences"
+        android:textColor="#212121"
+        android:textColorHint="#757575" />
 
+    <!-- Ajouter un produit -->
     <Button
         android:id="@+id/btnAjouter"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/btn_ajouter_produit"
+        android:textColor="#FFFFFF"
         android:backgroundTint="@color/eco_green"
         android:layout_marginTop="12dp" />
 
+    <!-- Liste des produits -->
     <ListView
         android:id="@+id/listProduits"
         android:layout_width="match_parent"
@@ -52,28 +59,33 @@
         android:layout_weight="1"
         android:layout_marginTop="16dp" />
 
-    <!-- Nouveau bouton : transmettre le produit -->
+    <!-- Envoyer au stock -->
     <Button
         android:id="@+id/btnEnvoyerStock"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/btn_envoyer_stock"
+        android:textColor="#FFFFFF"
         android:backgroundTint="@color/eco_blue_gray"
         android:layout_marginTop="8dp" />
 
+    <!-- Supprimer un produit -->
     <Button
         android:id="@+id/btnSupprimer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/btn_supprimer_produit"
+        android:textColor="#FFFFFF"
         android:backgroundTint="@color/eco_orange"
         android:layout_marginTop="8dp" />
 
+    <!-- Retour à l'accueil -->
     <Button
         android:id="@+id/btnRetour"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/btn_retour"
+        android:textColor="#FFFFFF"
         android:backgroundTint="@color/eco_gray"
         android:layout_marginTop="8dp" />
 
