@@ -1,13 +1,9 @@
-
 /*
  * Projet : EcoAchats
  * Fichier : DatabaseHelper.java
  * Description : Création et gestion de la base SQLite.
  *
- * Responsables :
- * - OUELDHOUIS Yassine
- * - BENFAL Abderrahmane
- * - HESSANI Ahmed
+ * Responsable : HESSANI Ahmed
  */
 
 package com.example.ecoachats;

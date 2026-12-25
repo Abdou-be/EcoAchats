@@ -3,12 +3,9 @@
 <!--
     Projet : EcoAchats
     Fichier : activity_stock.xml
-    Description : Interface interactive de gestion du stock.
+    Description : Interface de gestion des produits en stock.
 
-    Responsables :
-    - OUELDHOUIS Yassine
-    - BENFAL Abderrahmane
-    - HESSANI Ahmed
+    Responsable : OUELDHOUIS Yassine
 -->
 
 <LinearLayout

@@ -2,13 +2,9 @@
 <!--
     Projet : EcoAchats
     Fichier : activity_main.xml
-    Description : Interface d'accueil adaptée aux modes
-                  portrait et paysage.
+    Description : Interface d'accueil de l'application.
 
-    Responsables :
-    - OUELDHOUIS Yassine
-    - BENFAL Abderrahmane
-    - HESSANI Ahmed
+    Responsable : BENFAL Abderrahmane
 -->
 
 <ScrollView

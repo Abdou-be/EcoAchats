@@ -1,14 +1,9 @@
-
 /*
  * Projet : EcoAchats
  * Fichier : MainActivity.java
- * Description : Accueil, navigation, menu d'options
- *               et gestion du cycle de vie Android.
+ * Description : Gestion de l'accueil et de la navigation.
  *
- * Responsables :
- * - OUELDHOUIS Yassine
- * - BENFAL Abderrahmane
- * - HESSANI Ahmed
+ * Responsable : BENFAL Abderrahmane
  */
 
 package com.example.ecoachats;

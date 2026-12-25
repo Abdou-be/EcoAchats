@@ -1,13 +1,9 @@
 /*
  * Projet : EcoAchats
  * Fichier : AlertesActivity.java
- * Description : Gestion des alertes de péremption
- *               à partir de la base SQLite.
+ * Description : Gestion des alertes de péremption.
  *
- * Responsables :
- * - OUELDHOUIS Yassine
- * - BENFAL Abderrahmane
- * - HESSANI Ahmed
+ * Responsable : OUELDHOUIS Yassine
  */
 
 package com.example.ecoachats;

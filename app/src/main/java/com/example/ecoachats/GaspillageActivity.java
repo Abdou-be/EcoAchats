@@ -1,14 +1,9 @@
-
 /*
  * Projet : EcoAchats
  * Fichier : GaspillageActivity.java
- * Description : Enregistrement et suivi du gaspillage
- *               alimentaire avec SQLite.
+ * Description : Enregistrement et suivi du gaspillage alimentaire.
  *
- * Responsables :
- * - OUELDHOUIS Yassine
- * - BENFAL Abderrahmane
- * - HESSANI Ahmed
+ * Responsable : HESSANI Ahmed
  */
 
 package com.example.ecoachats;

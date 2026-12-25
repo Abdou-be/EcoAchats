@@ -2,12 +2,9 @@
 <!--
     Projet : EcoAchats
     Fichier : activity_alertes.xml
-    Description : Interface des alertes de péremption.
+    Description : Interface de consultation des alertes de péremption.
 
-    Responsables :
-    - OUELDHOUIS Yassine
-    - BENFAL Abderrahmane
-    - HESSANI Ahmed
+    Responsable : OUELDHOUIS Yassine
 -->
 
 <LinearLayout

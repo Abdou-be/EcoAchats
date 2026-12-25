@@ -1,13 +1,9 @@
 /*
  * Projet : EcoAchats
  * Fichier : AchatsActivity.java
- * Description : Gestion des achats avec SQLite
- *               et transfert des produits vers le stock.
+ * Description : Gestion de la liste des achats et transfert vers le stock.
  *
- * Responsables :
- * - OUELDHOUIS Yassine
- * - BENFAL Abderrahmane
- * - HESSANI Ahmed
+ * Responsable : BENFAL Abderrahmane
  */
 
 package com.example.ecoachats;

@@ -4,10 +4,7 @@
     Fichier : activity_gaspillage.xml
     Description : Interface de suivi du gaspillage alimentaire.
 
-    Responsables :
-    - OUELDHOUIS Yassine
-    - BENFAL Abderrahmane
-    - HESSANI Ahmed
+    Responsable : HESSANI Ahmed
 -->
 
 <LinearLayout

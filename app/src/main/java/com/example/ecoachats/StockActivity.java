@@ -1,12 +1,9 @@
 /*
  * Projet : EcoAchats
  * Fichier : StockActivity.java
- * Description : Gestion interactive du stock avec SQLite.
+ * Description : Gestion des produits en stock.
  *
- * Responsables :
- * - OUELDHOUIS Yassine
- * - BENFAL Abderrahmane
- * - HESSANI Ahmed
+ * Responsable : OUELDHOUIS Yassine
  */
 
 package com.example.ecoachats;
